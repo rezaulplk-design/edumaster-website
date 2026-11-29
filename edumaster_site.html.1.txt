@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>EduMaster — ৱেবসাইট আৰু এপ (অনুশীলনী, মক টেষ্ট আৰু এডমিন পেনেল)</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #52627d;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --border: #dbe3ef;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 16px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; display: grid; gap: 16px; }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header p { font-size: 0.92rem; opacity: 0.92; margin-top: 4px; }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-btn {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .nav-btn.active { background: #fff; color: #1e3a8a; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+    h2 { font-size: 1.15rem; margin-bottom: 6px; }
+    .muted { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .qa-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
+      background: #f8fafc;
+    }
+    .marks-badge {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99f6e4;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .ans-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    button.action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      margin-top: 8px;
+      margin-right: 6px;
+    }
+    button.teal-btn { background: var(--teal); }
+    button.warn-btn { background: var(--warn); }
+    .paywall-box {
+      background: var(--warn-soft);
+      border: 1px solid #fcd34d;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .app-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .hidden { display: none; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      margin-top: 6px;
+      background: #fff;
+    }
+    input[type="radio"] {
+      width: auto;
+      margin-top: 0;
+      margin-right: 6px;
+    }
+    @media print {
+      header, .nav-tabs, .chips, #sec-admin, button.action-btn, .app-banner {
+        display: none !important;
+      }
+      body { background: #fff; padding: 0; }
+      .ans-box { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>EduMaster অধ্যয়ন কেন্দ্ৰ</h1>
+        <p>Board Exam (SEBA / CBSE / AHSEC), Jobs Exam (ADRE), NEET &amp; JEE — ৱেবসাইট আৰু এপ (অনুশীলনী, মক টেষ্ট আৰু নোটছ)</p>
+      </div>
+      <div class="nav-tabs">
+        <button type="button" class="nav-btn active" id="tab-practice" onclick="switchSection('practice')">📚 অনুশীলনী (2M/3M/4M)</button>
+        <button type="button" class="nav-btn" id="tab-mock" onclick="switchSection('mock')">⏱️ মক টেষ্ট ও PDF</button>
+        <button type="button" class="nav-btn" id="tab-admin" onclick="switchSection('admin')">⚡ Admin Panel</button>
+      </div>
+    </header>
+
+    <div class="app-banner">
+      <div>
+        <strong>📱 EduMaster Web App / PWA</strong>
+        <p class="muted" style="margin:2px 0 0;">ম’বাইল বা কম্পিউটাৰৰ ব্ৰাউজাৰত “Add to Home Screen / Install” কৰি এপৰ দৰে ব্যৱহাৰ কৰিব পাৰিব।</p>
+      </div>
+      <div id="appStatusNote" style="font-size:0.86rem;font-weight:600;color:#1d4ed8;"></div>
+    </div>
+
+    <!-- ১. বিষয়ভিত্তিক অনুশীলনী -->
+    <section id="sec-practice" class="card">
+      <h2>বিষয় বাছনি কৰক — লগে লগে অনুশীলনী প্ৰশ্ন আৰু উত্তৰ ওলাব</h2>
+      <p class="muted">যিকোনো বিষয় বা পৰীক্ষাৰ শাখাত ক্লিক কৰিলে ২, ৩ আৰু ৪ নম্বৰৰ প্ৰশ্ন-উত্তৰ দেখা যাব।</p>
+
+      <div class="chips" id="subjectChips">
+        <button type="button" class="chip active" onclick="loadSubject('General Science', this)">General Science (বিজ্ঞান)</button>
+        <button type="button" class="chip" onclick="loadSubject('Mathematics', this)">Mathematics (গণিত)</button>
+        <button type="button" class="chip" onclick="loadSubject('Social Science', this)">Social Science (সমাজ বিজ্ঞান)</button>
+        <button type="button" class="chip" onclick="loadSubject('ADRE & GK', this)">Jobs Exam / ADRE</button>
+        <button type="button" class="chip" onclick="loadSubject('NEET & JEE', this)">NEET &amp; JEE</button>
+      </div>
+
+      <div id="liveCustomArea"></div>
+      <div id="exerciseContainer"></div>
+    </section>
+
+    <!-- ২. মক টেষ্ট আৰু PDF -->
+    <section id="sec-mock" class="card hidden">
+      <h2>দ্ৰুত মক টেষ্ট আৰু PDF নোটছ (Subscription)</h2>
+      <p class="muted">প্ৰশ্নৰ উত্তৰ বাছি ফলাফল চাওক, আৰু নোট ডাউনলোড বা প্ৰিন্ট কৰিবলৈ চাবস্ক্ৰিপশ্যন সক্ৰিয় কৰক।</p>
+
+      <div class="qa-card">
+        <span class="marks-badge">Mock Question 1</span>
+        <p><strong>অসমৰ প্ৰথম তেল শোধনাগাৰ ক’ত অৱস্থিত?</strong></p>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+          <label><input type="radio" name="m1" value="wrong" /> বঙাইগাঁও</label>
+          <label><input type="radio" name="m1" value="right" /> ডিগবৈ</label>
+          <label><input type="radio" name="m1" value="wrong" /> নুমলীগড়</label>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <span class="marks-badge">Mock Question 2</span>
+        <p><strong>কাজিৰঙা ৰাষ্ট্ৰীয় উদ্যান কিহৰ বাবে বিশ্ববিখ্যাত?</strong></p>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+          <label><input type="radio" name="m2" value="right" /> এশিঙীয়া গঁড়</label>
+          <label><input type="radio" name="m2" value="wrong" /> হিমালয়ী ভালুক</label>
+          <label><input type="radio" name="m2" value="wrong" /> তুষাৰ নাহৰফুটুকী</label>
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <span class="marks-badge">Mock Question 3</span>
+        <p><strong>কোষৰ ‘শক্তিঘৰ’ (Powerhouse of the Cell) বুলি কাক কোৱা হয়?</strong></p>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
+          <label><input type="radio" name="m3" value="wrong" /> ৰাইব’জ’ম</label>
+          <label><input type="radio" name="m3" value="right" /> মাইট’কণ্ড্ৰিয়া</label>
+          <label><input type="radio" name="m3" value="wrong" /> লাইছ’জ’ম</label>
+        </div>
+      </div>
+
+      <button type="button" class="action-btn teal-btn" onclick="checkMockScore()">ফলাফল চাওক</button>
+      <div id="mockScoreOut" style="margin-top:8px;font-weight:700;"></div>
+
+      <div class="paywall-box">
+        <h3>📄 PDF নোট ডাউনলোড আৰু প্ৰিন্ট (Subscription প্ৰয়োজন)</h3>
+        <p class="muted" style="margin:6px 0 10px;">
+          সম্পূৰ্ণ অধ্যায়ৰ নোট আৰু ২/৩/৪ নম্বৰৰ প্ৰশ্ন
